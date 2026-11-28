@@ -1,23 +1,33 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
-const bcrypt = require('bcrypt');
+const bcrypt = require("bcrypt");
 const Product = require("../models/Product");
 const User = require("../models/User");
 const productos = require("../data/productos");
 
+if (process.env.NODE_ENV === "production") {
+    throw new Error("El seed de desarrollo no se debe ejecutar en producción");
+}
+
 const usuariosIniciales = [
-    {
-        username: "Admin Jota",
-        email: "admin@jota.com",
-        passwordPlain: "admin123",
-        rol: "admin",
-    },
-    {
-        username: "Cliente Jota",
-        email: "cliente@jota.com",
-        passwordPlain: "cliente123",
-        rol: "cliente",
-    },
+    ...(process.env.SEED_ADMIN_EMAIL && process.env.SEED_ADMIN_PASSWORD
+        ? [
+            {
+                username: process.env.SEED_ADMIN_USERNAME,
+                email: process.env.SEED_ADMIN_EMAIL,
+                passwordPlain: process.env.SEED_ADMIN_PASSWORD,
+                rol: "admin",
+            },
+        ] : []),
+    ...(process.env.SEED_CLIENT_EMAIL && process.env.SEED_CLIENT_PASSWORD
+        ? [
+            {
+                username: process.env.SEED_CLIENT_USERNAME,
+                email: process.env.SEED_CLIENT_EMAIL,
+                passwordPlain: process.env.SEED_CLIENT_PASSWORD,
+                rol: "cliente",
+            },
+        ] : []),
 ];
 
 const cargarDatos = async () => {

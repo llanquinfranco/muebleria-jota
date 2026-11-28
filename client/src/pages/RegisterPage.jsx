@@ -36,17 +36,17 @@ function RegisterPage() {
             <p>Registrate para gestionar tu perfil y comprar en Mueblería Jota</p>
 
             <form className="formulario-base" onSubmit={handleSubmit}>
-                <label htmlFor="registro-username">Nombre de usuario</label>
-                <input id="registro-username" type="text" value={username} onChange={(e) => setUsername(e.target.value)} required />
+                <label>Nombre de usuario</label>
+                <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} required />
 
-                <label htmlFor="registro-email">Email</label>
-                <input id="registro-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                <label>Email</label>
+                <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
 
-                <label htmlFor="registro-password">Contraseña</label>
-                <input id="registro-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                <label>Contraseña</label>
+                <input type="password" value={password} minLength={8} onChange={(e) => setPassword(e.target.value)} required />
 
-                <label htmlFor="registro-confirm-password">Repetir contraseña</label>
-                <input id="registro-confirm-password" type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} required />
+                <label>Repetir contraseña</label>
+                <input type="password" value={confirmPassword} minLength={8} onChange={(e) => setConfirmPassword(e.target.value)} required />
 
                 <button type="submit" disabled={enviando} className="boton-primario">
                     {enviando ? "Registrando..." : "Registrarme"}

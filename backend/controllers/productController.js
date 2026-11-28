@@ -35,7 +35,7 @@ const getProductById = asyncHandler(async (req, res) => {
  *  @access  Privado (JWT)
  */
 const createProduct = asyncHandler(async (req, res) => {
-    const { nombre, categoria, precio, imagenUrl, descripcion, detalles, stock } = req.body;
+    const { nombre, categoria, precio, imagenUrl, descripcion, detalles, destacado, stock } = req.body;
 
     // Validación preventiva antes de persistir
     if (!nombre || typeof nombre !== "string" || nombre.trim() === "") {
@@ -44,6 +44,10 @@ const createProduct = asyncHandler(async (req, res) => {
 
     if (precio === undefined || precio === null || isNaN(Number(precio)) || Number(precio) < 0) {
         return res.status(400).json({ message: "El campo 'precio' es obligatorio y debe ser un número mayor o igual a 0" });
+    }
+
+    if (destacado !== undefined && typeof destacado !== "boolean") {
+        return res.status(400).json({ message: "destacado debe ser verdadero o falso" });
     }
 
     if (stock !== undefined && stock !== null && (isNaN(Number(stock)) || Number(stock) < 0)) {
@@ -57,6 +61,7 @@ const createProduct = asyncHandler(async (req, res) => {
         imagenUrl: typeof imagenUrl === "string" ? imagenUrl.trim() : "",
         descripcion: typeof descripcion === "string" ? descripcion.trim() : "",
         detalles: detalles || {},
+        destacado: destacado ?? false,
         stock: stock !== undefined && stock !== null ? Number(stock) : 0,
     });
     res.status(201).json(nuevoProducto);

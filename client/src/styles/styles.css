@@ -701,7 +701,7 @@ footer {
 
 @media (min-width: 768px) {
     #hero-banner {
-        background-image: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 70%), url("../assets/img/hero-muebleria.jpg");
+        background-image: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.3) 70%), url("/img/hero-muebleria.jpg");
     }
 
     .hero-contenido h1 {

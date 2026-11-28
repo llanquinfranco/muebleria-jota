@@ -10,12 +10,12 @@ const productSchema = new mongoose.Schema(
         categoria: {
             type: String,
             trim: true,
-            default: "A definir"
+            default: "A definir",
         },
         precio: {
             type: Number,
             required: [true, "El precio es obligatorio"],
-            min: [0,"El precio no puede ser negativo"],
+            min: [0, "El precio no puede ser negativo"],
         },
         imagenUrl: {
             type: String,
@@ -31,6 +31,10 @@ const productSchema = new mongoose.Schema(
             type: Map,
             of: String,
             default: {},
+        },
+        destacado: {
+            type: Boolean,
+            default: false,
         },
         stock: {
             type: Number,

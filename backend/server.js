@@ -48,15 +48,24 @@ app.get("/", (req, res) => {
     res.json({
         mensaje: "API REST de Mueblería Hermanos Jota operativa",
         endpoints: {
-            productos: "/api/productos",
+            productos: {
+                listado: "GET /api/productos",
+                detalle: "GET /api/productos/:id",
+                crear: "POST /api/productos (JWT + admin)",
+                actualizar: "PUT /api/productos/:id (JWT + admin)",
+                eliminar: "DELETE /api/productos/:id (JWT + admin)",
+            },
             usuarios: {
-                perfil: "GET /api/users/me (JWT requerido)",
-                registro: "POST /api/auth/register",
-                login: "POST /api/auth/login",
+                registro: "POST /api/usuarios/register",
+                login: "POST /api/usuarios/login",
+                perfil: "GET /api/usuarios/profile (JWT)",
             },
             pedidos: {
-                crear: "POST /api/orders (JWT requerido)",
-                misPedidos: "GET /api/orders/my (JWT requerido)",
+                crear: "POST /api/orders (JWT)",
+                misPedidos: "GET /api/orders/my (JWT)",
+            },
+            mensajes: {
+                crear: "POST /api/messages",
             },
         },
     });

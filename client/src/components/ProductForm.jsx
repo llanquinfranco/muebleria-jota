@@ -11,6 +11,7 @@ const ESTADO_VACIO = {
     imagenUrl: "",
     descripcion: "",
     detalles: getDetallesVacios(),
+    destacado: false,
     stock: "",
 };
 
@@ -41,13 +42,14 @@ function ProductForm({ cargarProductos }) {
                 const detallesBD = data.detalles ? Object.entries(data.detalles).map(([c, v]) => ({ clave: c, valor: v })) : [];
                 const detallesCompletos = [...detallesBD, ...getDetallesVacios()].slice(0, 5);
                 setFormData({
-                    nombre: data.nombre || "",
-                    categoria: data.categoria || "",
-                    precio: data.precio || "",
-                    imagenUrl: data.imagenUrl || "",
-                    descripcion: data.descripcion || "",
+                    nombre: data.nombre ?? "",
+                    categoria: data.categoria ?? "",
+                    precio: data.precio ?? "",
+                    imagenUrl: data.imagenUrl ?? "",
+                    descripcion: data.descripcion ?? "",
                     detalles: detallesCompletos,
-                    stock: data.stock || "",
+                    destacado: data.destacado ?? false,
+                    stock: data.stock ?? 0,
                 });
                 setError(null);
             })
@@ -61,17 +63,18 @@ function ProductForm({ cargarProductos }) {
     }, [id, esEdicion]);
 
     const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData((prevState) => ({
-            ...prevState,
-            [name]: value,
+        const { name, type, value, checked } = e.target;
+        setFormData((previo) => ({
+            ...previo,
+            [name]: type === "checkbox" ? checked : value,
         }));
     };
 
     const handleDetalleChange = (index, campo, valor) => {
-        const nuevosDetalles = [...formData.detalles];
-        nuevosDetalles[index][campo] = valor;
-        setFormData({ ...formData, detalles: nuevosDetalles });
+        setFormData((previo) => ({
+            ...previo,
+            detalles: previo.detalles.map((detalle, i) => (i === index ? { ...detalle, [campo]: valor } : detalle)),
+        }));
     };
 
     const handleSubmit = async (event) => {
@@ -125,7 +128,7 @@ function ProductForm({ cargarProductos }) {
 
             setEnviado(true);
             await cargarProductos?.();
-            
+
             // Si estábamos creando, limpiamos el form. Si editábamos, volvemos al catálogo.
             if (!esEdicion) {
                 setTimeout(() => {
@@ -169,6 +172,9 @@ function ProductForm({ cargarProductos }) {
                         </div>
                     ))}
                 </fieldset>
+
+                <label>Mostrar en destacados</label>
+                <input type="checkbox" name="destacado" checked={formData.destacado} onChange={handleChange} />
 
                 <label>Stock disponible</label>
                 <input type="number" name="stock" min="0" value={formData.stock} onChange={handleChange} />

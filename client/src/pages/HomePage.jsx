@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
 
 function HomePage({ productos, cargando, error }) {
-    
     const destacados = productos.filter((producto) => producto.destacado).slice(0, 4);
 
     return (
@@ -31,8 +30,10 @@ function HomePage({ productos, cargando, error }) {
                             Error al cargar productos destacados:
                             <br /> "{error}"
                         </h2>
+                    ) : destacados.length === 0 ? (
+                        <h2 className="mensaje-estado">Todavía no hay productos destacados.</h2>
                     ) : (
-                        destacados.map((producto) => <ProductCard key={producto._id} producto={producto} esDestacado={true} />)
+                        destacados.map((producto) => <ProductCard key={producto._id} producto={producto} esDestacado />)
                     )}
                 </div>
             </section>

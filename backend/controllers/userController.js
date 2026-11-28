@@ -3,8 +3,11 @@ const User = require("../models/User");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
-// @desc Obtener perfil del usuario autenticado
-// @route GET /api/usuarios/profile
+/**
+ *  @route   GET /api/usuarios/profile
+ *  @desc    Obtener perfil del usuario autenticado
+ *  @access  Privado (JWT)
+ */
 const getProfile = asyncHandler(async (req, res) => {
     if (!req.user) {
         return res.status(404).json({ message: "Usuario no encontrado" });
@@ -12,8 +15,11 @@ const getProfile = asyncHandler(async (req, res) => {
     res.status(200).json(req.user);
 });
 
-// @desc Registrar un nuevo usuario
-// @route POST /api/usuarios/register
+/**
+ *  @route   POST /api/usuarios/register
+ *  @desc    Registrar un nuevo usuario
+ *  @access  Pública
+ */
 const registerUser = asyncHandler(async (req, res) => {
     const { username, email, password } = req.body;
 
@@ -28,6 +34,10 @@ const registerUser = asyncHandler(async (req, res) => {
 
     if (!password || typeof password !== "string" || password.trim() === "") {
         return res.status(400).json({ message: "El campo 'password' es obligatorio y no puede estar vacío" });
+    }
+
+    if (password.length < 8) {
+        return res.status(400).json({ message: "La contraseña debe tener al menos 8 caracteres" });
     }
 
     const usernameLimpio = username.trim();
@@ -58,8 +68,11 @@ const registerUser = asyncHandler(async (req, res) => {
     });
 });
 
-// @desc Iniciar sesión y generar token
-// @route POST /api/usuarios/login
+/**
+ *  @route   POST /api/usuarios/login
+ *  @desc    Iniciar sesión y generar token
+ *  @access  Pública
+ */
 const loginUser = asyncHandler(async (req, res) => {
     const { email, password } = req.body;
 
@@ -85,11 +98,7 @@ const loginUser = asyncHandler(async (req, res) => {
     }
 
     // Si las credenciales son correctas, generamos el JWT
-    const token = jwt.sign(
-        { id: user._id, username: user.username, email: user.email, rol: user.rol },
-        process.env.JWT_SECRET,
-        { expiresIn: "1h" },
-    );
+    const token = jwt.sign({ id: user._id, username: user.username, email: user.email, rol: user.rol }, process.env.JWT_SECRET, { expiresIn: "1h" });
 
     // Respondemos con el token y datos del usuario (sin el password)
     res.status(200).json({

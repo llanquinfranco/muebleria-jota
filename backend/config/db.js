@@ -9,12 +9,6 @@ const connectDB = async () => {
     }
     
     try {
-        const options = {};
-        // En entornos de desarrollo local en Windows/redes con inspección SSL, permitir certificados del sistema
-        if (process.env.NODE_ENV !== "production") {
-            options.tlsAllowInvalidCertificates = true;
-        }
-
         const conn = await mongoose.connect(mongoUri, options);
         console.log(`MongoDB Atlas conectado exitosamente: ${conn.connection.host}`);
     } catch (error) {

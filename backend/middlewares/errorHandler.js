@@ -8,8 +8,11 @@ const errorHandler = (err, req, res, next) => {
     let codigoEstado = err.status || 500;
     let mensaje = err.message || "Ha ocurrido un error inesperado en el servidor";
 
-    // Manejo de errores específicos de Mongoose
-    if (err.name === "CastError") {
+    if (err.code === 11000) {
+        codigoEstado = 409;
+        const campo = Object.keys(err.keyPattern || {})[0];
+        mensaje = campo ? `El valor de ${campo} ya está registrado` : "El registro ya existe";
+    } else if (err.name === "CastError") {
         codigoEstado = 400;
         mensaje = "Identificador o parámetro con formato inválido";
     } else if (err.name === "ValidationError") {
