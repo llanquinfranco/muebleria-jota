@@ -4,7 +4,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 /**
- *  @route   GET /api/usuarios/profile
+ *  @route   GET /api/users/profile
  *  @desc    Obtener perfil del usuario autenticado
  *  @access  Privado (JWT)
  */
@@ -16,7 +16,7 @@ const getProfile = asyncHandler(async (req, res) => {
 });
 
 /**
- *  @route   POST /api/usuarios/register
+ *  @route   POST /api/users/register
  *  @desc    Registrar un nuevo usuario
  *  @access  Pública
  */
@@ -69,7 +69,7 @@ const registerUser = asyncHandler(async (req, res) => {
 });
 
 /**
- *  @route   POST /api/usuarios/login
+ *  @route   POST /api/users/login
  *  @desc    Iniciar sesión y generar token
  *  @access  Pública
  */

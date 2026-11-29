@@ -31,4 +31,16 @@ const createMessage = asyncHandler(async (req, res) => {
     });
 });
 
-module.exports = { createMessage };
+/**
+ *  @route   GET /api/messages
+ *  @desc    Obtener los mensajes de consulta
+ *  @access  Privado (JWT)
+ */
+const getMessages = asyncHandler(async (req, res) => {
+    const messages = await Message.find()
+        .select("nombre correo mensaje createdAt")
+        .sort({ createdAt: -1 });
+    return res.status(200).json({ messages });
+});
+
+module.exports = { createMessage, getMessages };

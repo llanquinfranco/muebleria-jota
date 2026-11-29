@@ -11,7 +11,7 @@ function ProfilePage() {
     useEffect(() => {
         const cargarPerfil = async () => {
             const token = localStorage.getItem("authToken");
-            const res = await fetch(`${API_URL}/api/usuarios/profile`, {
+            const res = await fetch(`${API_URL}/api/users/profile`, {
                 headers: { Authorization: `Bearer ${token}` },
             });
 

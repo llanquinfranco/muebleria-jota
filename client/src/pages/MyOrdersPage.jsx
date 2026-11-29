@@ -10,31 +10,32 @@ function MyOrdersPage() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        let activo = true;
-
-        async function cargarPedidos() {
+        const fetchPedidos = async () => {
             try {
+                setCargando(true);
+                setError("");
                 const res = await fetch(`${API_URL}/api/orders/my`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
-                const data = await res.json();
+                const data = await res.json().catch(() => ({}));
                 if (!res.ok) throw new Error(data.message || "No se pudieron cargar los pedidos");
-                if (activo) setPedidos(data);
+                setPedidos(data);
             } catch (err) {
-                if (activo) setError(err.message);
+                setError(err.message);
             } finally {
-                if (activo) setCargando(false);
+                setCargando(false);
             }
-        }
-
-        cargarPedidos();
-        return () => {
-            activo = false;
         };
+
+        fetchPedidos();
     }, [token]);
 
-    if (cargando) return <p className="mensaje-estado">Cargando pedidos...</p>;
-    if (error) return <p className="mensaje-estado">{error}</p>;
+    if (cargando) {
+        return <h2 className="mensaje-estado">Cargando pedidos...</h2>;
+    }
+    if (error) {
+        return <h2 className="mensaje-estado">{error}</h2>;
+    }
 
     return (
         <section>
@@ -48,7 +49,7 @@ function MyOrdersPage() {
                         <p>Estado: {pedido.estado}</p>
                         {pedido.items.map((item, index) => (
                             <p key={`${pedido._id}-${index}`}>
-                                {item.nombre} — {item.cantidad} × ${item.precio.toLocaleString("es-AR")}
+                                {item.nombre} — {item.cantidad} x ${item.precio.toLocaleString("es-AR")}
                             </p>
                         ))}
                         <p>Total: ${pedido.total.toLocaleString("es-AR")}</p>

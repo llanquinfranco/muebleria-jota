@@ -30,7 +30,7 @@ function ProductForm({ cargarProductos }) {
             return;
         }
 
-        const url = `${API_URL}/api/productos/${id}`;
+        const url = `${API_URL}/api/products/${id}`;
         fetch(url)
             .then((res) => {
                 if (!res.ok) {
@@ -108,7 +108,7 @@ function ProductForm({ cargarProductos }) {
 
             // Definimos dinámicamente si es un POST (crear) o PUT (editar)
             const token = localStorage.getItem("authToken");
-            const url = esEdicion ? `${API_URL}/api/productos/${id}` : `${API_URL}/api/productos`;
+            const url = esEdicion ? `${API_URL}/api/products/${id}` : `${API_URL}/api/products`;
             const method = esEdicion ? "PUT" : "POST";
 
             const response = await fetch(url, {

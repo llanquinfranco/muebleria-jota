@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const Product = require("../models/Product");
 
 /**
- *  @route   GET /api/productos
+ *  @route   GET /api/products
  *  @desc    Listar todos los productos
  *  @access  Público
  */
@@ -13,7 +13,7 @@ const getProducts = asyncHandler(async (req, res) => {
 });
 
 /**
- *  @route   GET /api/productos/:id
+ *  @route   GET /api/products/:id
  *  @desc    Obtener detalle de un producto por ID
  *  @access  Público
  */
@@ -30,7 +30,7 @@ const getProductById = asyncHandler(async (req, res) => {
 });
 
 /**
- *  @route   POST /api/productos
+ *  @route   POST /api/products
  *  @desc    Crear un nuevo producto
  *  @access  Privado (JWT)
  */
@@ -68,7 +68,7 @@ const createProduct = asyncHandler(async (req, res) => {
 });
 
 /**
- *  @route   PUT /api/productos/:id
+ *  @route   PUT /api/products/:id
  *  @desc    Actualizar un producto existente
  *  @access  Privado (JWT)
  */
@@ -85,7 +85,7 @@ const updateProduct = asyncHandler(async (req, res) => {
 });
 
 /**
- *  @route   DELETE /api/productos/:id
+ *  @route   DELETE /api/products/:id
  *  @desc    Eliminar un producto por ID
  *  @access  Privado (JWT)
  */

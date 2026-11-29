@@ -43,11 +43,18 @@ function Navbar() {
                             </Link>
                         </li>
                         {currentUser?.rol === "admin" && (
-                            <li>
-                                <Link to={"/admin/crear-producto"} className={location.pathname === "/admin/crear-producto" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
-                                    Crear Producto
-                                </Link>
-                            </li>
+                            <>
+                                <li>
+                                    <Link to={"/admin/crear-producto"} className={location.pathname === "/admin/crear-producto" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
+                                        Crear Producto
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link to={"/admin/mensajes"} className={location.pathname === "/admin/mensajes" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
+                                        Consultas recibidas
+                                    </Link>
+                                </li>
+                            </>
                         )}
 
                         {currentUser ? (
@@ -55,6 +62,11 @@ function Navbar() {
                                 <li>
                                     <Link to={"/perfil"} className={location.pathname === "/perfil" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
                                         Hola, {currentUser.username}
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link to={"/mis-pedidos"} className={location.pathname === "/mis-pedidos" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
+                                        Mis pedidos
                                     </Link>
                                 </li>
                                 <li>

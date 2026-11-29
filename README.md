@@ -83,7 +83,7 @@ La aplicación está organizada en dos partes principales: el cliente (frontend)
 - Autenticación mediante JSON Web Tokens (JWT).
 - Persistencia de sesión.
 - Protección de rutas privadas.
-- Diferenciación de permisos según el rol del usuario (`user` / `admin`).
+- Diferenciación de permisos según el rol del usuario (`cliente` / `admin`).
 - Visualización del perfil del usuario autenticado.
 
 ### Administración de productos
@@ -132,7 +132,7 @@ muebleria-jota/
 │   ├── src/
 │   │   ├── components/      # Componentes reutilizables
 │   │   ├── pages/           # Páginas de la aplicación
-│   │   ├── context/         # Contextos globales
+│   │   ├── contexts/         # Contextos globales
 │   │   ├── styles/          # Hojas de estilos
 │   │   ├── App.jsx
 │   │   └── main.jsx
@@ -232,17 +232,18 @@ Authorization: Bearer <token>
 
 | Método | Ruta | Acceso | Descripción |
 |---|---|---|---|
-| `GET` | `/api/productos` | Público | Obtiene el catálogo de productos. |
-| `GET` | `/api/productos/:id` | Público | Obtiene un producto por su identificador. |
-| `POST` | `/api/productos` | Admin | Crea un producto. |
-| `PUT` | `/api/productos/:id` | Admin | Actualiza un producto. |
-| `DELETE` | `/api/productos/:id` | Admin | Elimina un producto. |
-| `POST` | `/api/usuarios/register` | Público | Registra un usuario. |
-| `POST` | `/api/usuarios/login` | Público | Autentica un usuario y devuelve el JWT. |
-| `GET` | `/api/usuarios/profile` | Token | Obtiene el perfil del usuario autenticado. |
-| `POST` | `/api/orders` | Token | Registra un pedido asociado al usuario autenticado. |
-| `GET` | `/api/orders/my` | Token | Obtiene el historial de pedidos del usuario. |
-| `POST` | `/api/messages` | Público | Recibe un mensaje de contacto. |
+| GET | `/api/products` | Público | Catálogo de productos |
+| GET | `/api/products/:id` | Público | Detalle de un producto |
+| POST | `/api/products` | JWT + admin | Crear producto |
+| PUT | `/api/products/:id` | JWT + admin | Actualizar producto |
+| DELETE | `/api/products/:id` | JWT + admin | Eliminar producto |
+| POST | `/api/users/register` | Público | Registrar usuario |
+| POST | `/api/users/login` | Público | Iniciar sesión |
+| GET | `/api/users/profile` | JWT | Perfil propio |
+| POST | `/api/orders` | JWT | Crear pedido propio |
+| GET | `/api/orders/my` | JWT | Historial propio |
+| POST | `/api/messages` | Público | Enviar consulta |
+| GET | `/api/messages` | JWT + admin | Bandeja de consultas |
 
 Las operaciones administrativas requieren tanto un token válido como permisos de administrador.
 
@@ -264,7 +265,7 @@ Representa los muebles disponibles en el catálogo.
 | `nombre` | String | Nombre del producto. |
 | `categoria` | String | Categoría del producto. |
 | `precio` | Number | Precio del producto. |
-| `imagenURL` | String | Dirección de la imagen. |
+| `imagenUrl` | String | Dirección de la imagen. |
 | `descripcion` | String | Descripción comercial. |
 | `detalles` | Object | Información técnica. |
 | `stock` | Number | Cantidad disponible. |

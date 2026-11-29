@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     async function login({ email, password }){
-        const respuesta = await fetch(`${API_URL}/api/usuarios/login`, {
+        const respuesta = await fetch(`${API_URL}/api/users/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password }),
@@ -68,7 +68,7 @@ export const AuthProvider = ({ children }) => {
     }
     
     async function registrar({ username, email, password }) {
-        const res = await fetch(`${API_URL}/api/usuarios/register`, {
+        const res = await fetch(`${API_URL}/api/users/register`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ username, email, password }),

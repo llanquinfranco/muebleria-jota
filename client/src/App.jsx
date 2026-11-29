@@ -10,6 +10,7 @@ import LoginPage from "./pages/LoginPage";
 import RegisterPage from "./pages/RegisterPage";
 import CreateProductPage from "./pages/CreateProductPage";
 import EditProductPage from "./pages/EditProductPage";
+import MessagesPage from "./pages/MessagesPage";
 import ProfilePage from "./pages/ProfilePage";
 import MyOrdersPage from "./pages/MyOrdersPage";
 import CheckoutPage from "./pages/CheckoutPage";
@@ -31,7 +32,7 @@ function App() {
         const cargaActual = ++ultimaCarga.current;
         try {
             setCargando(true);
-            const res = await fetch(`${API_URL}/api/productos`);
+            const res = await fetch(`${API_URL}/api/products`);
             if (!res.ok) {
                 throw new Error("Error al conectar con el servidor");
             }
@@ -125,9 +126,17 @@ function App() {
                             </ProtectedRoute>
                         }
                     />
-                    
+
+                    <Route
+                        path="/admin/mensajes"
+                        element={
+                            <ProtectedRoute soloAdmin>
+                                <MessagesPage />
+                            </ProtectedRoute>
+                        }
+                    />
+
                     <Route path="*" element={<NotFoundPage />} />
-                    
                 </Routes>
             </main>
 

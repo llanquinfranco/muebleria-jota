@@ -14,9 +14,8 @@ function ProductDetailPage({ cargarProductos }) {
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
     
-
     useEffect(() => {
-        const url = `${API_URL}/api/productos/${id}`;
+        const url = `${API_URL}/api/products/${id}`;
         fetch(url)
             .then((res) => {
                 if (!res.ok) {
@@ -40,7 +39,7 @@ function ProductDetailPage({ cargarProductos }) {
     
     const handleDelete = async () => {
         try {
-            const response = await fetch(`${API_URL}/api/productos/${id}`, {
+            const response = await fetch(`${API_URL}/api/products/${id}`, {
                 method: "DELETE",
                 headers: {
                     Authorization: `Bearer ${token}`,

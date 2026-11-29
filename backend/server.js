@@ -39,8 +39,8 @@ app.use(express.json());
 app.use("/assets", express.static(path.join(__dirname, "assets")));
 
 // Rutas de la API
-app.use("/api/productos", productRoutes);
-app.use("/api/usuarios", userRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/users", userRoutes);
 app.use("/api/orders", orderRoutes);
 app.use("/api/messages", messageRoutes);
 
@@ -49,16 +49,16 @@ app.get("/", (req, res) => {
         mensaje: "API REST de Mueblería Hermanos Jota operativa",
         endpoints: {
             productos: {
-                listado: "GET /api/productos",
-                detalle: "GET /api/productos/:id",
-                crear: "POST /api/productos (JWT + admin)",
-                actualizar: "PUT /api/productos/:id (JWT + admin)",
-                eliminar: "DELETE /api/productos/:id (JWT + admin)",
+                listado: "GET /api/products",
+                detalle: "GET /api/products/:id",
+                crear: "POST /api/products (JWT + admin)",
+                actualizar: "PUT /api/products/:id (JWT + admin)",
+                eliminar: "DELETE /api/products/:id (JWT + admin)",
             },
             usuarios: {
-                registro: "POST /api/usuarios/register",
-                login: "POST /api/usuarios/login",
-                perfil: "GET /api/usuarios/profile (JWT)",
+                registro: "POST /api/users/register",
+                login: "POST /api/users/login",
+                perfil: "GET /api/users/profile (JWT)",
             },
             pedidos: {
                 crear: "POST /api/orders (JWT)",
