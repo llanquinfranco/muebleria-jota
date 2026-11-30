@@ -7,7 +7,7 @@ function ProtectedRoute({ children, soloAdmin = false }) {
     const location = useLocation();
 
     if (cargando) {
-        return <p className="mensaje-estado">Verificando sesión...</p>;
+        return <h2 className="mensaje-estado">Verificando sesión...</h2>;
     }
 
     if (!currentUser) {
@@ -15,7 +15,7 @@ function ProtectedRoute({ children, soloAdmin = false }) {
     }
 
     if (soloAdmin && currentUser.rol !== "admin") {
-        return <p className="mensaje-estado">Necesitás ser administrador para ver esta página.</p>;
+        return <h2 className="mensaje-estado">Necesitás ser administrador para ver esta página</h2>;
     }
 
     return children;

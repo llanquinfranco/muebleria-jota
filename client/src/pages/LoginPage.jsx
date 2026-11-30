@@ -38,8 +38,6 @@ function LoginPage() {
                 <label htmlFor="login-password">Contraseña</label>
                 <input id="login-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
 
-                {error && <p className="mensaje-estado">{error}</p>}
-
                 <button type="submit" disabled={enviando} className="boton-primario">
                     {enviando ? "Ingresando..." : "Ingresar"}
                 </button>
@@ -51,6 +49,13 @@ function LoginPage() {
                     </Link>
                 </p>
             </form>
+            {error && (
+                <h2 className="mensaje-estado">
+                    Error al iniciar sesión:
+                    <br />
+                    {error}
+                </h2>
+            )}
         </section>
     );
 }

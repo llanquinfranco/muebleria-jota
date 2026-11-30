@@ -59,8 +59,13 @@ function RegisterPage() {
                     </Link>
                 </p>
             </form>
-
-            {error && <h3 className="mensaje-estado">{error}</h3>}
+            {error && (
+                <h2 className="mensaje-estado">
+                    Error al registrarse:
+                    <br />
+                    {error}
+                </h2>
+            )}
         </section>
     );
 }

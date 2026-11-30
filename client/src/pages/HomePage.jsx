@@ -28,10 +28,11 @@ function HomePage({ productos, cargando, error }) {
                     ) : error ? (
                         <h2 className="mensaje-estado">
                             Error al cargar productos destacados:
-                            <br /> "{error}"
+                            <br />
+                            {error}
                         </h2>
                     ) : destacados.length === 0 ? (
-                        <h2 className="mensaje-estado">Todavía no hay productos destacados.</h2>
+                        <h2 className="mensaje-estado">Todavía no hay productos destacados</h2>
                     ) : (
                         destacados.map((producto) => <ProductCard key={producto._id} producto={producto} esDestacado />)
                     )}

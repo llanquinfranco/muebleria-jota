@@ -63,10 +63,14 @@ function ContactForm() {
                     {enviando ? "Enviando..." : "Enviar Mensaje"}
                 </button>
             </form>
-            <h3 id="mensaje-estado" style={{ display: enviado ? "block" : "none" }}>
-                ¡Tu consulta fue enviada correctamente y ya la recibimos!
-            </h3>
-            {error && <h3 className="mensaje-estado">{error}</h3>}
+            {enviado && <h2 className="mensaje-estado">¡Tu consulta fue enviada correctamente y ya la recibimos!</h2>}
+            {error && (
+                <h2 className="mensaje-estado">
+                    Error al enviar tu consulta:
+                    <br />
+                    {error}
+                </h2>
+            )}
         </>
     );
 }

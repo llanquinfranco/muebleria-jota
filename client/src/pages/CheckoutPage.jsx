@@ -47,10 +47,17 @@ function CheckoutPage() {
         <section>
             <h2>Confirmar pedido</h2>
             <p>Total aproximado: ${totalPrecio.toLocaleString("es-AR")}</p>
-            {error && <p className="mensaje-estado">{error}</p>}
+
             <button className="boton-primario" onClick={finalizarCompra} disabled={enviando || carrito.length === 0}>
                 {enviando ? "Procesando..." : "Confirmar pedido"}
             </button>
+            {error && (
+                <h2 className="mensaje-estado">
+                    Error al confirmar el pedido:
+                    <br />
+                    {error}
+                </h2>
+            )}
         </section>
     );
 }

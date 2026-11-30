@@ -183,9 +183,22 @@ function ProductForm({ cargarProductos }) {
                     {cargando ? "Guardando..." : esEdicion ? "Guardar Cambios" : "Crear Producto"}
                 </button>
             </form>
-            <h3 className="mensaje-estado" style={{ display: enviado || error ? "block" : "none" }}>
-                {error ? error : esEdicion ? "¡El producto fue actualizado exitosamente!" : "¡El producto fue creado exitosamente!"}
-            </h3>
+            {enviado && (
+                <h2 className="mensaje-estado">
+                    {esEdicion
+                        ? "¡El producto fue actualizado exitosamente!"
+                        : "¡El producto fue creado exitosamente!"}
+                </h2>
+            )}
+            {error && (
+                <h2 className="mensaje-estado">
+                    {esEdicion
+                        ? "Error al actualizar el producto:"
+                        : "Error al crear el producto:"}
+                    <br />
+                    {error}
+                </h2>
+            )}
         </>
     );
 }

@@ -7,13 +7,13 @@ function MyOrdersPage() {
     const { token } = useContext(AuthContext);
     const [pedidos, setPedidos] = useState([]);
     const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const fetchPedidos = async () => {
             try {
                 setCargando(true);
-                setError("");
+                setError(null);
                 const res = await fetch(`${API_URL}/api/orders/my`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
@@ -34,14 +34,20 @@ function MyOrdersPage() {
         return <h2 className="mensaje-estado">Cargando pedidos...</h2>;
     }
     if (error) {
-        return <h2 className="mensaje-estado">{error}</h2>;
+        return (
+            <h2 className="mensaje-estado">
+                Error al cargar los pedidos:
+                <br />
+                {error}
+            </h2>
+        );
     }
 
     return (
         <section>
             <h2>Mis pedidos</h2>
             {pedidos.length === 0 ? (
-                <p>Todavía no tenés pedidos.</p>
+                <h2 className="mensaje-estado">Todavía no tenés pedidos realizados</h2>
             ) : (
                 pedidos.map((pedido) => (
                     <article key={pedido._id}>

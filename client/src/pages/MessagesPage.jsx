@@ -7,13 +7,13 @@ function MessagesPage() {
     const { token, logout } = useContext(AuthContext);
     const [mensajes, setMensajes] = useState([]);
     const [cargando, setCargando] = useState(true);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
 
     useEffect(() => {
         const fetchMensajes = async () => {
             try {
                 setCargando(true);
-                setError("");
+                setError(null);
                 const res = await fetch(`${API_URL}/api/messages`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
@@ -36,14 +36,14 @@ function MessagesPage() {
     }
     
     if (error) {
-        return <h2 className="mensaje-estado">{error}</h2>;
+        return <h2 className="mensaje-estado">Error al cargar las consultas:<br />{error}</h2>;
     }
 
     return (
         <section>
             <h1>Consultas recibidas</h1>
             {mensajes.length === 0 ? (
-                <p>No hay consultas recibidas.</p>
+                <h2 className="mensaje-estado">No hay consultas recibidas</h2>
             ) : mensajes.map((mensaje) => (
                 <article className="consulta-admin" key={mensaje._id}>
                     <h2>{mensaje.nombre}</h2>

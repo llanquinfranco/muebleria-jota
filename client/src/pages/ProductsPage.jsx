@@ -2,7 +2,6 @@ import { useState } from "react";
 import ProductList from "../components/ProductList";
 
 function ProductsPage({ productos, cargando, error }) {
-    
     const [busqueda, setBusqueda] = useState("");
 
     const quitarAcentos = (str) => {
@@ -23,12 +22,17 @@ function ProductsPage({ productos, cargando, error }) {
     if (cargando) {
         return <h2 className="mensaje-estado">Cargando catálogo...</h2>;
     }
-    
+
     if (error) {
-        return <h2 className="mensaje-estado">Error al cargar el catálogo:<br />
-                "{error}"</h2>;
+        return (
+            <h2 className="mensaje-estado">
+                Error al cargar el catálogo:
+                <br />
+                {error}
+            </h2>
+        );
     }
-    
+
     return (
         <section>
             <h2 id="titulo-catalogo">Nuestro Catalogo</h2>
