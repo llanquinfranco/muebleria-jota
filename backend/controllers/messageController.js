@@ -37,10 +37,10 @@ const createMessage = asyncHandler(async (req, res) => {
  *  @access  Privado (JWT)
  */
 const getMessages = asyncHandler(async (req, res) => {
-    const messages = await Message.find()
+    const mensajes = await Message.find()
         .select("nombre correo mensaje createdAt")
         .sort({ createdAt: -1 });
-    return res.status(200).json({ messages });
+    return res.status(200).json(mensajes);
 });
 
 module.exports = { createMessage, getMessages };

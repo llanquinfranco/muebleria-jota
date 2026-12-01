@@ -2,20 +2,18 @@ import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../contexts/AuthContext";
 import { CartContext } from "../contexts/CartContext";
-
-const API_URL = import.meta.env.VITE_API_URL || "";
+import { API_URL } from "../api.js";
 
 function CheckoutPage() {
     const { token } = useContext(AuthContext);
     const { carrito, totalPrecio, vaciarCarrito } = useContext(CartContext);
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const navigate = useNavigate();
 
     async function finalizarCompra() {
-        setError("");
+        setError(null);
         setEnviando(true);
-
         try {
             const res = await fetch(`${API_URL}/api/orders`, {
                 method: "POST",
@@ -25,18 +23,19 @@ function CheckoutPage() {
                 },
                 body: JSON.stringify({
                     items: carrito.map((item) => ({
-                        productId: item._id,
-                        quantity: item.cantidad,
+                        producto: item._id,
+                        cantidad: item.cantidad,
                     })),
                 }),
             });
-
             const data = await res.json();
-            if (!res.ok) throw new Error(data.message || "No se pudo crear el pedido");
-
+            if (!res.ok) {
+                throw new Error(data.message || "No se pudo crear el pedido");
+            }
             vaciarCarrito();
             navigate("/mis-pedidos", { replace: true });
         } catch (err) {
+            console.error("Error al crear el pedido:", err);
             setError(err.message);
         } finally {
             setEnviando(false);

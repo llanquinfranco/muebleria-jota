@@ -1,7 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../contexts/AuthContext";
-
-const API_URL = import.meta.env.VITE_API_URL || "";
+import { API_URL } from "../api.js";
 
 function MyOrdersPage() {
     const { token } = useContext(AuthContext);
@@ -11,16 +10,19 @@ function MyOrdersPage() {
 
     useEffect(() => {
         const fetchPedidos = async () => {
+            setCargando(true);
+            setError(null);
             try {
-                setCargando(true);
-                setError(null);
                 const res = await fetch(`${API_URL}/api/orders/my`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
-                const data = await res.json().catch(() => ({}));
-                if (!res.ok) throw new Error(data.message || "No se pudieron cargar los pedidos");
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.message || "No se pudieron cargar los pedidos");
+                }
                 setPedidos(data);
             } catch (err) {
+                console.error("Error al cargar los pedidos:", err);
                 setError(err.message);
             } finally {
                 setCargando(false);

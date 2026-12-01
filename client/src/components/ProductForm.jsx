@@ -1,65 +1,69 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { API_URL } from "../api.js";
 
-const API_URL = import.meta.env.VITE_API_URL || "";
+const crearDetalleVacio = () => ({ clave: "", valor: "" });
 
-const getDetallesVacios = () => Array.from({ length: 5 }, () => ({ clave: "", valor: "" }));
-const ESTADO_VACIO = {
+const crearEstadoVacio = () => ({
     nombre: "",
     categoria: "",
     precio: "",
     imagenUrl: "",
     descripcion: "",
-    detalles: getDetallesVacios(),
+    detalles: [crearDetalleVacio()],
     destacado: false,
     stock: "",
-};
+});
+
+function convertirDetalles(detalles) {
+    const filas = Object.entries(detalles ?? {}).map(([clave, valor]) => ({ clave, valor }));
+    return filas.length > 0 ? filas : [crearDetalleVacio()];
+}
 
 function ProductForm({ cargarProductos }) {
     const { id } = useParams();
     const navigate = useNavigate();
     const esEdicion = Boolean(id);
     const [enviado, setEnviado] = useState(false);
-    const [formData, setFormData] = useState(ESTADO_VACIO);
-    const [cargando, setCargando] = useState(false);
+    const [formData, setFormData] = useState(crearEstadoVacio);
+    const [cargando, setCargando] = useState(esEdicion);
+    const [enviando, setEnviando] = useState(false);
     const [error, setError] = useState(null);
 
     useEffect(() => {
         if (!esEdicion) {
-            setTimeout(() => setFormData(ESTADO_VACIO), 0);
+            setTimeout(() => setFormData(crearEstadoVacio()), 0);
             return;
         }
 
-        const url = `${API_URL}/api/products/${id}`;
-        fetch(url)
-            .then((res) => {
+        const fetchProducto = async () => {
+            setCargando(true);
+            setError(null);
+            try {
+                const res = await fetch(`${API_URL}/api/products/${id}`);
+                const data = await res.json();
                 if (!res.ok) {
-                    throw new Error("Error al conectar con el servidor");
+                    throw new Error(data.message || "No se pudo cargar el producto");
                 }
-                return res.json();
-            })
-            .then((data) => {
-                const detallesBD = data.detalles ? Object.entries(data.detalles).map(([c, v]) => ({ clave: c, valor: v })) : [];
-                const detallesCompletos = [...detallesBD, ...getDetallesVacios()].slice(0, 5);
                 setFormData({
                     nombre: data.nombre ?? "",
                     categoria: data.categoria ?? "",
                     precio: data.precio ?? "",
                     imagenUrl: data.imagenUrl ?? "",
                     descripcion: data.descripcion ?? "",
-                    detalles: detallesCompletos,
+                    detalles: convertirDetalles(data.detalles),
                     destacado: data.destacado ?? false,
                     stock: data.stock ?? 0,
                 });
-                setError(null);
-            })
-            .catch((err) => {
-                console.error("Error al cargar el detalle:", err);
+            } catch (err) {
+                console.error("Error al cargar el producto:", err);
                 setError(err.message);
-            })
-            .finally(() => {
+            } finally {
                 setCargando(false);
-            });
+            }
+        };
+
+        fetchProducto();
     }, [id, esEdicion]);
 
     const handleChange = (e) => {
@@ -70,60 +74,71 @@ function ProductForm({ cargarProductos }) {
         }));
     };
 
-    const handleDetalleChange = (index, campo, valor) => {
-        setFormData((previo) => ({
-            ...previo,
-            detalles: previo.detalles.map((detalle, i) => (i === index ? { ...detalle, [campo]: valor } : detalle)),
+    const agregarDetalle = () => {
+        setFormData((anterior) => ({
+            ...anterior,
+            detalles: [...anterior.detalles, crearDetalleVacio()],
+        }));
+    };
+
+    const quitarDetalle = (indice) => {
+        setFormData((anterior) => ({
+            ...anterior,
+            detalles: anterior.detalles.filter((_, i) => i !== indice),
+        }));
+    };
+
+    const handleDetalleChange = (indice, campo, valor) => {
+        setFormData((anterior) => ({
+            ...anterior,
+            detalles: anterior.detalles.map((detalle, i) => (i === indice ? { ...detalle, [campo]: valor } : detalle)),
         }));
     };
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        setCargando(true);
         setError(null);
+        setEnviado(false);
 
-        // Limpieza y camelCase de los detalles antes de enviar
+        const filaIncompleta = formData.detalles.some(({ clave, valor }) => Boolean(clave.trim()) !== Boolean(valor.trim()));
+        if (filaIncompleta) {
+            setError("Completá tanto la característica como su valor, o dejá ambos vacíos.");
+            return;
+        }
         const objetoDetalles = {};
-        formData.detalles.forEach((item) => {
-            if (item.clave.trim() !== "" && item.valor.trim() !== "") {
-                const claveCamelCase = item.clave
-                    .trim()
-                    .split(/\s+/)
-                    .map((palabra, index) => {
-                        if (index === 0) return palabra.toLowerCase();
-                        return palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase();
-                    })
-                    .join("");
-                objetoDetalles[claveCamelCase] = item.valor;
-            }
-        });
+        for (const { clave, valor } of formData.detalles) {
+            const claveLimpia = clave.trim();
+            const valorLimpio = valor.trim();
+            if (!claveLimpia || !valorLimpio) continue;
+            const claveCamelCase = claveLimpia
+                .split(/\s+/)
+                .map((palabra, indice) => (indice === 0 ? palabra.toLowerCase() : palabra.charAt(0).toUpperCase() + palabra.slice(1).toLowerCase()))
+                .join("");
+            objetoDetalles[claveCamelCase] = valorLimpio;
+        }
 
+        setEnviando(true);
         try {
-            const productoAEnviar = {
-                ...formData,
-                precio: Number(formData.precio),
-                stock: Number(formData.stock),
-                detalles: objetoDetalles,
-            };
-
             // Definimos dinámicamente si es un POST (crear) o PUT (editar)
             const token = localStorage.getItem("authToken");
             const url = esEdicion ? `${API_URL}/api/products/${id}` : `${API_URL}/api/products`;
             const method = esEdicion ? "PUT" : "POST";
-
-            const response = await fetch(url, {
-                method: method,
+            const res = await fetch(url, {
+                method,
                 headers: {
                     ...(token ? { Authorization: `Bearer ${token}` } : {}),
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(productoAEnviar),
+                body: JSON.stringify({
+                    ...formData,
+                    precio: Number(formData.precio),
+                    stock: Number(formData.stock),
+                    detalles: objetoDetalles,
+                }),
             });
-
-            if (!response.ok) {
-                const errData = await response.json().catch(() => ({}));
-                const mensajePorDefecto = esEdicion ? "Error al actualizar el producto" : "Error al crear el producto";
-                throw new Error(errData.message || errData.error || mensajePorDefecto);
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.message || (esEdicion ? "No se pudo actualizar el producto" : "No se pudo crear el producto"));
             }
 
             setEnviado(true);
@@ -139,9 +154,10 @@ function ProductForm({ cargarProductos }) {
                 setTimeout(() => navigate("/productos"), 3000);
             }
         } catch (err) {
+            console.error("Error al crear/modificar un producto:", err);
             setError(err.message);
         } finally {
-            setCargando(false);
+            setEnviando(false);
         }
     };
 
@@ -164,13 +180,27 @@ function ProductForm({ cargarProductos }) {
                 <textarea name="descripcion" rows="4" value={formData.descripcion} onChange={handleChange}></textarea>
 
                 <fieldset className="fieldset-detalles">
-                    <legend>Especificaciones (Tus 5 campos. Dejá vacío el que no uses)</legend>
-                    {formData.detalles.map((detalle, index) => (
-                        <div key={index} className="fila-detalle">
-                            <input type="text" className="input-clave" placeholder="Clave (Ej: Material)" value={detalle.clave} onChange={(e) => handleDetalleChange(index, "clave", e.target.value)} />
-                            <input type="text" className="input-valor" placeholder="Valor (Ej: Nogal Macizo)" value={detalle.valor} onChange={(e) => handleDetalleChange(index, "valor", e.target.value)} />
+                    <legend>Especificaciones del mueble</legend>
+
+                    {formData.detalles.map((detalle, indice) => (
+                        <div key={indice} className="fila-detalle">
+                            <label>
+                                Característica
+                                <input type="text" className="input-clave" placeholder="Ej.: Material" value={detalle.clave} onChange={(e) => handleDetalleChange(indice, "clave", e.target.value)} />
+                            </label>
+                            <label>
+                                Valor
+                                <input type="text" className="input-valor" placeholder="Ej.: Nogal macizo" value={detalle.valor} onChange={(e) => handleDetalleChange(indice, "valor", e.target.value)} />
+                            </label>
+                            <button type="button" className="boton-secundario" onClick={() => quitarDetalle(indice)}>
+                                Quitar
+                            </button>
                         </div>
                     ))}
+
+                    <button type="button" className="boton-secundario" onClick={agregarDetalle}>
+                        Agregar especificación
+                    </button>
                 </fieldset>
 
                 <label>Mostrar en destacados</label>
@@ -179,22 +209,14 @@ function ProductForm({ cargarProductos }) {
                 <label>Stock disponible</label>
                 <input type="number" name="stock" min="0" value={formData.stock} onChange={handleChange} />
 
-                <button type="submit" className="boton-primario" disabled={cargando}>
-                    {cargando ? "Guardando..." : esEdicion ? "Guardar Cambios" : "Crear Producto"}
+                <button type="submit" className="boton-primario" disabled={cargando || enviando}>
+                    {cargando ? "Cargando producto..." : enviando ? "Guardando..." : esEdicion ? "Guardar Cambios" : "Crear Producto"}
                 </button>
             </form>
-            {enviado && (
-                <h2 className="mensaje-estado">
-                    {esEdicion
-                        ? "¡El producto fue actualizado exitosamente!"
-                        : "¡El producto fue creado exitosamente!"}
-                </h2>
-            )}
+            {enviado && <h2 className="mensaje-estado">{esEdicion ? "¡El producto fue actualizado exitosamente!" : "¡El producto fue creado exitosamente!"}</h2>}
             {error && (
                 <h2 className="mensaje-estado">
-                    {esEdicion
-                        ? "Error al actualizar el producto:"
-                        : "Error al crear el producto:"}
+                    {esEdicion ? "Error al actualizar el producto:" : "Error al crear el producto:"}
                     <br />
                     {error}
                 </h2>

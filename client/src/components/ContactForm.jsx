@@ -1,9 +1,8 @@
 import { useState } from "react";
-
-const API_URL = import.meta.env.VITE_API_URL || "";
+import { API_URL } from "../api.js";
 
 function ContactForm() {
-    const [error, setError] = useState("");
+    const [error, setError] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const [enviado, setEnviado] = useState(false);
     const [formData, setFormData] = useState({
@@ -22,9 +21,8 @@ function ContactForm() {
 
     const handleSubmit = async (event) => {
         event.preventDefault();
-        setError("");
+        setError(null);
         setEnviando(true);
-
         try {
             const res = await fetch(`${API_URL}/api/messages`, {
                 method: "POST",
@@ -32,16 +30,17 @@ function ContactForm() {
                 body: JSON.stringify(formData),
             });
             const data = await res.json();
-
-            if (!res.ok) throw new Error(data.message || "No se pudo enviar el mensaje");
-
+            if (!res.ok) {
+                throw new Error(data.message || "No se pudo enviar el mensaje");
+            }
             setEnviado(true);
             setFormData({ nombre: "", correo: "", mensaje: "" });
             setTimeout(() => {
                 setEnviado(false);
-            }, 3000);
+            }, 5000);
         } catch (err) {
-            setError(err.message || "Error al enviar el mensaje");
+            console.error("Error al enviar el mensjae:", err);
+            setError(err.message);
         } finally {
             setEnviando(false);
         }

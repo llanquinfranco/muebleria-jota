@@ -131,18 +131,12 @@ const createOrder = asyncHandler(async (req, res) => {
  *  @access  Privado (JWT)
  */
 const getMyOrders = asyncHandler(async (req, res) => {
-    try {
-        // Filtrar exclusivamente por el usuario autenticado
-        const pedidos = await Order.find({ usuario: req.user.id })
-            .populate("items.producto", "nombre precio imagenUrl categoria")
-            .sort({ createdAt: -1 });
+    // Filtrar exclusivamente por el usuario autenticado
+    const pedidos = await Order.find({ usuario: req.user.id })
+        .populate("items.producto", "nombre precio imagenUrl categoria")
+        .sort({ createdAt: -1 });
 
-        return res.status(200).json({
-            pedidos,
-        });
-    } catch (error) {
-        next(error);
-    }
+    return res.status(200).json(pedidos);
 });
 
 module.exports = { createOrder, getMyOrders };

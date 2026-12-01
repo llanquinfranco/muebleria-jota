@@ -18,8 +18,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
-
-const API_URL = import.meta.env.VITE_API_URL || "";
+import { API_URL } from "./api.js";
 
 function App() {
     const [productos, setProductos] = useState([]);
@@ -30,18 +29,18 @@ function App() {
     // Se llama al montar y después de eliminar un producto, para que el catálogo se actualice
     const cargarProductos = useCallback(async () => {
         const cargaActual = ++ultimaCarga.current;
+        setCargando(true);
+        setError(null);
         try {
-            setCargando(true);
             const res = await fetch(`${API_URL}/api/products`);
-            if (!res.ok) {
-                throw new Error("Error al conectar con el servidor");
-            }
             const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.message || "No se pudieron cargar los productos");
+            }
             if (cargaActual !== ultimaCarga.current) {
                 return;
             }
             setProductos(data);
-            setError(null);
         } catch (err) {
             if (cargaActual !== ultimaCarga.current) {
                 return;

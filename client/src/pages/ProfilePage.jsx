@@ -1,18 +1,18 @@
 import { useContext, useEffect, useState } from "react";
-import { AuthContext } from "../contexts/AuthContext.jsx";
-
-const API_URL = import.meta.env.VITE_API_URL || "";
+import { AuthContext } from "../contexts/AuthContext.js";
+import { API_URL } from "../api.js";
 
 function ProfilePage() {
-    const { logout } = useContext(AuthContext);
+    const { token, logout } = useContext(AuthContext);
     const [perfil, setPerfil] = useState(null);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        const cargarPerfil = async () => {
+        const fetchPerfil = async () => {
+            setCargando(true);
+            setError(null);
             try {
-                const token = localStorage.getItem("authToken");
                 const res = await fetch(`${API_URL}/api/users/profile`, {
                     headers: { Authorization: `Bearer ${token}` },
                 });
@@ -26,13 +26,15 @@ function ProfilePage() {
                 }
                 setPerfil(data);
             } catch (err) {
-                setError(err.message || "No se pudo cargar el perfil");
+                console.error("Error al cargar el perfil:", err);
+                setError(err.message);
             } finally {
                 setCargando(false);
             }
         };
-        cargarPerfil();
-    }, [logout]);
+
+        fetchPerfil();
+    }, [token, logout]);
 
     if (cargando) {
         return <h2 className="mensaje-estado">Cargando perfil...</h2>;

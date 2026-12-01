@@ -2,8 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import ProductDetail from "../components/ProductDetail";
 import { AuthContext } from "../contexts/AuthContext";
-
-const API_URL = import.meta.env.VITE_API_URL || "";
+import { API_URL } from "../api.js";
 
 function ProductDetailPage({ cargarProductos }) {
     const { id } = useParams();
@@ -11,46 +10,52 @@ function ProductDetailPage({ cargarProductos }) {
     const { token } = useContext(AuthContext);
     const [producto, setProducto] = useState(null);
     const [cargando, setCargando] = useState(true);
+    const [eliminando, setEliminando] = useState(false);
     const [error, setError] = useState(null);
 
     useEffect(() => {
-        const url = `${API_URL}/api/products/${id}`;
-        fetch(url)
-            .then((res) => {
+        const fetchProducto = async () => {
+            setCargando(true);
+            setError(null);
+            try {
+                const res = await fetch(`${API_URL}/api/products/${id}`);
+                const data = await res.json();
                 if (!res.ok) {
-                    throw new Error("Error al conectar con el servidor");
+                    throw new Error(data.message || "No se pudo cargar el producto");
                 }
-                return res.json();
-            })
-            .then((data) => {
                 setProducto(data);
-                setError(null);
-            })
-            .catch((err) => {
+            } catch (err) {
                 console.error("Error al cargar el detalle:", err);
                 setError(err.message);
-            })
-            .finally(() => {
+            } finally {
                 setCargando(false);
-            });
+            }
+        };
+
+        fetchProducto();
     }, [id]);
 
     const handleDelete = async () => {
+        setError(null);
+        setEliminando(true);
         try {
-            const response = await fetch(`${API_URL}/api/products/${id}`, {
+            const res = await fetch(`${API_URL}/api/products/${id}`, {
                 method: "DELETE",
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
             });
-            if (!response.ok) {
-                throw new Error("No se pudo eliminar el producto");
+            const data = await res.json();
+            if (!res.ok) {
+                throw new Error(data.message || "No se pudo eliminar el producto");
             }
             await cargarProductos?.();
             navigate("/productos");
         } catch (err) {
-            console.error("Error al eliminar:", err);
-            alert(err.message);
+            console.error("Error al eliminar el producto:", err);
+            setError(err.message);
+        } finally {
+            setEliminando(false);
         }
     };
 
@@ -70,7 +75,7 @@ function ProductDetailPage({ cargarProductos }) {
 
     return (
         <>
-            <ProductDetail producto={producto} handleDelete={handleDelete} />
+            <ProductDetail producto={producto} handleDelete={handleDelete} eliminando={eliminando} error={error}/>
         </>
     );
 }

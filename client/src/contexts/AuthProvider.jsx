@@ -1,10 +1,7 @@
-import { createContext, useState, useEffect } from 'react';
-import { jwtDecode } from 'jwt-decode';
-
-const API_URL = import.meta.env.VITE_API_URL || "";
-
-// eslint-disable-next-line react-refresh/only-export-components
-export const AuthContext = createContext(null);
+import { useState, useEffect, useCallback } from "react";
+import { jwtDecode } from "jwt-decode";
+import { AuthContext } from "./AuthContext";
+import { API_URL } from "../api.js";
 
 export const AuthProvider = ({ children }) => {
     const [currentUser, setCurrentUser] = useState(null);
@@ -45,15 +42,15 @@ export const AuthProvider = ({ children }) => {
         checkAuth();
     }, []);
 
-    async function login({ email, password }){
-        const respuesta = await fetch(`${API_URL}/api/users/login`, {
+    async function login({ email, password }) {
+        const res = await fetch(`${API_URL}/api/users/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password }),
         });
-        const data = await respuesta.json();
-        if (!respuesta.ok) {
-            throw new Error(data.message || "Error al iniciar sesión");
+        const data = await res.json();
+        if (!res.ok) {
+            throw new Error(data.message || "No se pudo iniciar sesión");
         }
         localStorage.setItem("authToken", data.token);
         const decodedUser = jwtDecode(data.token);
@@ -61,12 +58,12 @@ export const AuthProvider = ({ children }) => {
         setCurrentUser(decodedUser);
     }
 
-    function logout() {
+    const logout = useCallback(() => {
         localStorage.removeItem("authToken");
         setToken(null);
         setCurrentUser(null);
-    }
-    
+    }, []);
+
     async function registrar({ username, email, password }) {
         const res = await fetch(`${API_URL}/api/users/register`, {
             method: "POST",
@@ -75,16 +72,12 @@ export const AuthProvider = ({ children }) => {
         });
         const data = await res.json();
         if (!res.ok) {
-            throw new Error(data.message || "Error al registrarse");
+            throw new Error(data.message || "No se pudo registrar");
         }
         await login({ email, password });
     }
-    
+
     const value = { currentUser, token, cargando, login, logout, registrar };
-    
-    return (
-        <AuthContext.Provider value={value}>
-            {children}
-        </AuthContext.Provider>
-    );
+
+    return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };

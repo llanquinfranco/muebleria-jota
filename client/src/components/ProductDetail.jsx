@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { CartContext } from "../contexts/CartContext";
 import { AuthContext } from "../contexts/AuthContext";
 
-function ProductDetail({ producto, handleDelete }) {
+function ProductDetail({ producto, handleDelete, eliminando, error }) {
     const [confirmando, setConfirmando] = useState(false);
     const { carrito, agregarAlCarrito } = useContext(CartContext);
     const cantidadEnCarrito = carrito.find((item) => item._id === producto._id)?.cantidad ?? 0;
@@ -21,9 +21,10 @@ function ProductDetail({ producto, handleDelete }) {
                         {confirmando ? (
                             <div className="alerta-eliminar">
                                 <span className="texto-alerta">¿Eliminar definitivamente?</span>
-                                <button className="boton-secundario" onClick={handleDelete}>
-                                    Si
+                                <button className="boton-secundario" onClick={handleDelete} disabled={eliminando}>
+                                    {eliminando ? "Eliminando..." : "Sí"}
                                 </button>
+                                {error && <h2 className="mensaje-estado">Error al eliminar: {error}</h2>}
                                 <button className="boton-secundario" onClick={() => setConfirmando(false)}>
                                     No
                                 </button>
