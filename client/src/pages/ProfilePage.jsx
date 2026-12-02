@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../contexts/AuthContext.js";
+import { Link, useNavigate } from "react-router-dom";
 import { API_URL } from "../api.js";
 
 function ProfilePage() {
@@ -7,6 +8,21 @@ function ProfilePage() {
     const [perfil, setPerfil] = useState(null);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
+    const navigate = useNavigate();
+
+    function formatearFecha(fechaIso, conHora = false) {
+        const opciones = { day: "numeric", month: "long", year: "numeric" };
+        if (conHora) {
+            opciones.hour = "2-digit";
+            opciones.minute = "2-digit";
+        }
+        return new Date(fechaIso).toLocaleDateString("es-AR", opciones);
+    }
+    
+    const handleLogout = () => {
+        logout();
+        navigate("/", { replace: true });
+    };
 
     useEffect(() => {
         const fetchPerfil = async () => {
@@ -53,16 +69,30 @@ function ProfilePage() {
     return (
         <section id="contenedor-perfil">
             <h2>Mi perfil</h2>
-            <div className="tarjeta-perfil">
-                <p>
-                    <strong>Nombre:</strong> {perfil.username}
-                </p>
-                <p>
-                    <strong>Email:</strong> {perfil.email}
-                </p>
-                <p>
-                    <strong>Rol:</strong> {perfil.rol}
-                </p>
+            <dl className="tarjeta-perfil">
+                <dt>Nombre</dt>
+                <dd>{perfil.nombre}</dd>
+
+                <dt>Email</dt>
+                <dd>{perfil.email}</dd>
+
+                <dt>Tipo de cuenta</dt>
+                <dd>{perfil.rol === "admin" ? "Administrador" : "Cliente"}</dd>
+
+                {perfil.createdAt && (
+                    <>
+                        <dt>Cliente desde</dt>
+                        <dd>{formatearFecha(perfil.createdAt)}</dd>
+                    </>
+                )}
+            </dl>
+            <div>
+                <Link className="boton-primario" to="/mis-pedidos">
+                    Ver mis pedidos
+                </Link>
+                <button className="boton-secundario" type="button" onClick={handleLogout}>
+                    Cerrar sesión
+                </button>
             </div>
         </section>
     );

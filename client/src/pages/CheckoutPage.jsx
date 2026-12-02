@@ -6,7 +6,7 @@ import { API_URL } from "../api.js";
 
 function CheckoutPage() {
     const { token } = useContext(AuthContext);
-    const { carrito, totalPrecio, vaciarCarrito } = useContext(CartContext);
+    const { carrito, totalPrecio, vaciarCarrito, cantidad } = useContext(CartContext);
     const [error, setError] = useState(null);
     const [enviando, setEnviando] = useState(false);
     const navigate = useNavigate();
@@ -45,18 +45,33 @@ function CheckoutPage() {
     return (
         <section>
             <h2>Confirmar pedido</h2>
-            <p>Total aproximado: ${totalPrecio.toLocaleString("es-AR")}</p>
+            {cantidad === 0 ? (
+                <h2 className="mensaje-estado">El carrito está vacío.</h2>
+            ) : (
+                <>
+                    <ul>
+                        {carrito.map((item) => (
+                            <li key={item._id}>
+                                <img src={item.imagenUrl} alt={item.nombre} />
+                                <span>{item.nombre}</span>
+                                <span>
+                                    {item.cantidad} x ${Number(item.precio).toLocaleString("es-AR")}
+                                </span>
+                                <span>Subtotal: ${(item.cantidad * item.precio).toLocaleString("es-AR")}</span>
+                            </li>
+                        ))}
+                    </ul>
 
-            <button className="boton-primario" onClick={finalizarCompra} disabled={enviando || carrito.length === 0}>
-                {enviando ? "Procesando..." : "Confirmar pedido"}
-            </button>
-            {error && (
-                <h2 className="mensaje-estado">
-                    Error al confirmar el pedido:
-                    <br />
-                    {error}
-                </h2>
+                    <p>Total estimado: ${totalPrecio.toLocaleString("es-AR")}</p>
+                    <p>El stock y el total final se validan al confirmar el pedido.</p>
+
+                    <button className="boton-primario" type="button" onClick={finalizarCompra} disabled={enviando}>
+                        {enviando ? "Procesando pedido..." : "Confirmar pedido"}
+                    </button>
+                </>
             )}
+
+            {error && <h2 className="mensaje-estado">Error al confirmar el pedido: {error}</h2>}
         </section>
     );
 }

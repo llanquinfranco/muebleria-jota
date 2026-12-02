@@ -1,5 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { AuthContext } from "../contexts/AuthContext.js";
 import { API_URL } from "../api.js";
 
 const crearDetalleVacio = () => ({ clave: "", valor: "" });
@@ -24,6 +25,7 @@ function ProductForm({ cargarProductos }) {
     const { id } = useParams();
     const navigate = useNavigate();
     const esEdicion = Boolean(id);
+    const { token } = useContext(AuthContext);
     const [enviado, setEnviado] = useState(false);
     const [formData, setFormData] = useState(crearEstadoVacio);
     const [cargando, setCargando] = useState(esEdicion);
@@ -120,13 +122,12 @@ function ProductForm({ cargarProductos }) {
         setEnviando(true);
         try {
             // Definimos dinámicamente si es un POST (crear) o PUT (editar)
-            const token = localStorage.getItem("authToken");
             const url = esEdicion ? `${API_URL}/api/products/${id}` : `${API_URL}/api/products`;
             const method = esEdicion ? "PUT" : "POST";
             const res = await fetch(url, {
                 method,
                 headers: {
-                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                    Authorization: `Bearer ${token}`,
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
@@ -143,16 +144,6 @@ function ProductForm({ cargarProductos }) {
 
             setEnviado(true);
             await cargarProductos?.();
-
-            // Si estábamos creando, limpiamos el form. Si editábamos, volvemos al catálogo.
-            if (!esEdicion) {
-                setTimeout(() => {
-                    setEnviado(false);
-                    navigate("/productos");
-                }, 3000);
-            } else {
-                setTimeout(() => navigate("/productos"), 3000);
-            }
         } catch (err) {
             console.error("Error al crear/modificar un producto:", err);
             setError(err.message);
@@ -213,7 +204,14 @@ function ProductForm({ cargarProductos }) {
                     {cargando ? "Cargando producto..." : enviando ? "Guardando..." : esEdicion ? "Guardar Cambios" : "Crear Producto"}
                 </button>
             </form>
-            {enviado && <h2 className="mensaje-estado">{esEdicion ? "¡El producto fue actualizado exitosamente!" : "¡El producto fue creado exitosamente!"}</h2>}
+            {enviado && (
+                <>
+                    <h2 className="mensaje-estado">{esEdicion ? "¡El producto se actualizó correctamente!" : "¡El producto se creó correctamente!"}</h2>
+                    <button type="button" className="boton-secundario" onClick={() => navigate("/productos")}>
+                        Volver al catálogo
+                    </button>
+                </>
+            )}
             {error && (
                 <h2 className="mensaje-estado">
                     {esEdicion ? "Error al actualizar el producto:" : "Error al crear el producto:"}
