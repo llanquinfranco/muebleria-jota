@@ -5,22 +5,28 @@ import { AuthContext } from "../contexts/AuthContext";
 
 function Navbar() {
     const [menuAbierto, setMenuAbierto] = useState(false);
+    const [menuCuentaAbierto, setMenuCuentaAbierto] = useState(false);
     const location = useLocation();
     const navigate = useNavigate();
 
     const { abrirPanel, cantidad } = useContext(CartContext);
     const { currentUser, logout } = useContext(AuthContext);
 
+    const cerrarMenus = () => {
+        setMenuAbierto(false);
+        setMenuCuentaAbierto(false);
+    };
+
     const handleLogout = () => {
         logout();
-        setMenuAbierto(false);
+        cerrarMenus();
         navigate("/");
     };
 
     return (
         <header>
             <div id="contenedor-header">
-                <Link to={"/"} id="header-logo" onClick={() => setMenuAbierto(false)}>
+                <Link to={"/"} id="header-logo" onClick={cerrarMenus}>
                     <img src="/icons/logo.svg" alt="" />
                     Hermanos Jota
                 </Link>
@@ -28,69 +34,78 @@ function Navbar() {
                 <nav>
                     <ul id="nav-lista" className={menuAbierto ? "activo" : ""}>
                         <li>
-                            <Link to={"/"} className={location.pathname === "/" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
+                            <Link to={"/"} className={location.pathname === "/" ? "active" : ""} onClick={cerrarMenus}>
                                 Inicio
                             </Link>
                         </li>
                         <li>
-                            <Link to={"/productos"} className={location.pathname === "/productos" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
+                            <Link to={"/productos"} className={location.pathname === "/productos" ? "active" : ""} onClick={cerrarMenus}>
                                 Catálogo
                             </Link>
                         </li>
                         <li>
-                            <Link to={"/contacto"} className={location.pathname === "/contacto" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
+                            <Link to={"/contacto"} className={location.pathname === "/contacto" ? "active" : ""} onClick={cerrarMenus}>
                                 Contacto
                             </Link>
                         </li>
-                        {currentUser?.rol === "admin" && (
-                            <>
-                                <li>
-                                    <Link to={"/admin/crear-producto"} className={location.pathname === "/admin/crear-producto" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
-                                        Crear Producto
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link to={"/admin/mensajes"} className={location.pathname === "/admin/mensajes" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
-                                        Consultas recibidas
-                                    </Link>
-                                </li>
-                            </>
-                        )}
-
-                        {currentUser ? (
-                            <>
-                                <li>
-                                    <Link to={"/perfil"} className={location.pathname === "/perfil" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
-                                        Hola, {currentUser.username}
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link to={"/mis-pedidos"} className={location.pathname === "/mis-pedidos" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
-                                        Mis pedidos
-                                    </Link>
-                                </li>
-                                <li>
-                                    <button type="button" className="boton-secundario" onClick={handleLogout}>
-                                        Cerrar sesión
-                                    </button>
-                                </li>
-                            </>
-                        ) : (
-                            <>
-                                <li>
-                                    <Link to={"/login"} className={location.pathname === "/login" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
-                                        Ingresar
-                                    </Link>
-                                </li>
-                                <li>
-                                    <Link to={"/registro"} className={location.pathname === "/registro" ? "active" : ""} onClick={() => setMenuAbierto(false)}>
-                                        Registrarse
-                                    </Link>
-                                </li>
-                            </>
-                        )}
                     </ul>
                 </nav>
+                
+                <div id="header-usuario">
+                    <button
+                        type="button"
+                        className={`boton-cuenta ${menuCuentaAbierto ? "activo" : ""}`}
+                        onClick={() => setMenuCuentaAbierto((prev) => !prev)}
+                    >
+                        <img src="/icons/user.svg" alt="Cuenta de usuario" />
+                        {currentUser && (
+                            <span className="saludo-usuario">
+                                Hola, {currentUser.username}
+                            </span>
+                        )}
+                    </button>
+
+                    {menuCuentaAbierto && (
+                        <div className="menu-cuenta-lista" onClick={cerrarMenus}>
+                            {currentUser ? (
+                                <>
+                                    <Link to="/perfil">
+                                        Mi perfil
+                                    </Link>
+                                    <Link to="/mis-pedidos">
+                                        Mis pedidos
+                                    </Link>
+
+                                    {currentUser.rol === "admin" && (
+                                        <>
+                                            <div className="separador-cuenta" />
+                                            <Link to="/admin/crear-producto">
+                                                Crear producto
+                                            </Link>
+                                            <Link to="/admin/mensajes">
+                                                Consultas recibidas
+                                            </Link>
+                                        </>
+                                    )}
+
+                                    <div className="separador-cuenta" />
+                                    <Link to="/" onClick={handleLogout}>
+                                        Cerrar sesión
+                                    </Link>
+                                </>
+                            ) : (
+                                <>
+                                    <Link to="/login">
+                                        Iniciar sesión
+                                    </Link>
+                                    <Link to="/registro">
+                                        Registrarse
+                                    </Link>
+                                </>
+                            )}
+                        </div>
+                    )}
+                </div>
 
                 <button id="header-carrito" onClick={abrirPanel}>
                     <img src="/icons/carrito.svg" alt="Ver Carrito" />

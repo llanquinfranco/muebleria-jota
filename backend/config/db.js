@@ -9,7 +9,7 @@ const connectDB = async () => {
     }
     
     try {
-        const conn = await mongoose.connect(mongoUri, options);
+        const conn = await mongoose.connect(mongoUri);
         console.log(`MongoDB Atlas conectado exitosamente: ${conn.connection.host}`);
     } catch (error) {
         // Regla de integración: No exponer credenciales ni aceptar tráfico si falla

@@ -17,8 +17,8 @@
     --color-img-background: #e8d9c4;
 
     /* --- Tipografía --- */
-    --font-title: "Playfair Display", Georgia;
-    --font-body: "Inter", sans-serif;
+    --font-title: "Playfair Display", Georgia, serif;
+    --font-body: "Inter", system-ui, sans-serif;
 }
 
 /* ==========================================================================
@@ -234,42 +234,6 @@ header {
     margin-right: 10px;
 }
 
-.header-controles {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-#boton-menu {
-    background: none;
-    border: none;
-    font-size: 28px;
-    color: var(--color-primary);
-    cursor: pointer;
-}
-
-#header-carrito {
-    display: flex;
-    align-items: center;
-    background: none;
-    border: none;
-    cursor: pointer;
-    gap: 8px;
-}
-
-#header-carrito img {
-    width: 28px;
-}
-
-#contador-carrito {
-    background-color: var(--color-secondary);
-    color: white;
-    padding: 3px 7px;
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: bold;
-}
-
 #nav-lista {
     display: none;
     flex-direction: column;
@@ -306,6 +270,140 @@ header {
     color: var(--color-primary);
     transform: scale(1.02);
 }
+
+
+
+
+
+
+#header-usuario {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 8px;
+    position: relative;
+}
+
+#header-usuario img {
+    width: 28px;
+}
+
+.boton-cuenta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    color: black;
+    transition: all 0.3s ease;
+}
+
+.boton-cuenta:hover, .boton-cuenta.activo {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+}
+
+.menu-cuenta-lista {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 210px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    border-radius: 12px;
+    background-color: var(--color-header);
+    border: 1px solid rgba(160, 82, 45, 0.15);
+    box-shadow: 0 10px 25px rgba(160, 82, 45, 0.12);
+    z-index: 1000;
+}
+
+.menu-cuenta-lista a,
+.menu-cuenta-lista button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: black;
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.menu-cuenta-lista a:hover,
+.menu-cuenta-lista button:hover {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+}
+
+.separador-cuenta {
+    height: 1px;
+    margin: 4px 0;
+    background-color: rgba(160, 82, 45, 0.15);
+}
+
+
+
+
+
+
+
+
+
+#header-carrito {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+#header-carrito:hover {
+    background-color: var(--color-background);
+    color: var(--color-primary);
+}
+
+#header-carrito img {
+    width: 28px;
+}
+
+#contador-carrito {
+    background-color: var(--color-secondary);
+    color: white;
+    padding: 3px 7px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+#boton-menu {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
 
 @media (min-width: 768px) {
     #contenedor-header {
