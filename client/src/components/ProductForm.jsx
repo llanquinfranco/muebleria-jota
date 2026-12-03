@@ -171,31 +171,32 @@ function ProductForm({ cargarProductos }) {
                 <textarea name="descripcion" rows="4" value={formData.descripcion} onChange={handleChange}></textarea>
 
                 <fieldset className="fieldset-detalles">
-                    <legend>Especificaciones del mueble</legend>
+                    <legend>Ficha técnica</legend>
 
                     {formData.detalles.map((detalle, indice) => (
                         <div key={indice} className="fila-detalle">
-                            <label>
-                                Característica
-                                <input type="text" className="input-clave" placeholder="Ej.: Material" value={detalle.clave} onChange={(e) => handleDetalleChange(indice, "clave", e.target.value)} />
-                            </label>
-                            <label>
-                                Valor
-                                <input type="text" className="input-valor" placeholder="Ej.: Nogal macizo" value={detalle.valor} onChange={(e) => handleDetalleChange(indice, "valor", e.target.value)} />
-                            </label>
-                            <button type="button" className="boton-secundario" onClick={() => quitarDetalle(indice)}>
+                            <input type="text" className="input-detalle" placeholder="Dato (ej.: Material)" value={detalle.clave} onChange={(e) => handleDetalleChange(indice, "clave", e.target.value)} />
+                            <input type="text" className="input-detalle" placeholder="Detalle (ej.: Roble macizo)" value={detalle.valor} onChange={(e) => handleDetalleChange(indice, "valor", e.target.value)} />
+                            <button type="button" className="boton-secundario boton-quitar-detalle" onClick={() => quitarDetalle(indice)}>
                                 Quitar
                             </button>
                         </div>
                     ))}
 
                     <button type="button" className="boton-secundario" onClick={agregarDetalle}>
-                        Agregar especificación
+                        Agregar dato
                     </button>
                 </fieldset>
 
-                <label>Mostrar en destacados</label>
-                <input type="checkbox" name="destacado" checked={formData.destacado} onChange={handleChange} />
+                <div className="bloque-destacado">
+                    <label className="label-destacado">
+                        <input type="checkbox" name="destacado" checked={formData.destacado} onChange={handleChange} />
+                        <span className="texto-destacado">
+                            <strong>Mostrar en destacados</strong>
+                            <small>Destaca este mueble en la portada y catálogo principal</small>
+                        </span>
+                    </label>
+                </div>
 
                 <label>Stock disponible</label>
                 <input type="number" name="stock" min="0" value={formData.stock} onChange={handleChange} />

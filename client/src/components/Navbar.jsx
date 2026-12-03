@@ -17,6 +17,16 @@ function Navbar() {
         setMenuCuentaAbierto(false);
     };
 
+    const toggleMenu = () => {
+        setMenuCuentaAbierto(false);
+        setMenuAbierto((abierto) => !abierto);
+    };
+
+    const toggleMenuCuenta = () => {
+        setMenuAbierto(false);
+        setMenuCuentaAbierto((abierto) => !abierto);
+    };
+
     const handleLogout = () => {
         logout();
         cerrarMenus();
@@ -50,70 +60,55 @@ function Navbar() {
                         </li>
                     </ul>
                 </nav>
-                
-                <div id="header-usuario">
-                    <button
-                        type="button"
-                        className={`boton-cuenta ${menuCuentaAbierto ? "activo" : ""}`}
-                        onClick={() => setMenuCuentaAbierto((prev) => !prev)}
-                    >
-                        <img src="/icons/user.svg" alt="Cuenta de usuario" />
-                        {currentUser && (
-                            <span className="saludo-usuario">
-                                Hola, {currentUser.username}
-                            </span>
+
+                <div className="header-controles">
+                    <div id="header-usuario">
+                        <button type="button" className={`boton-cuenta ${menuCuentaAbierto ? "activo" : ""}`} onClick={toggleMenuCuenta}>
+                            <img src="/icons/user.svg" alt="Cuenta de usuario" />
+                            {currentUser ? <span className="saludo-usuario">Hola, {currentUser.username}</span> : <span className="texto-cuenta">Cuenta</span>}
+                        </button>
+
+                        {menuCuentaAbierto && (
+                            <div className="menu-cuenta-lista" onClick={cerrarMenus}>
+                                {currentUser ? (
+                                    <>
+                                        <Link to="/perfil">Mi perfil</Link>
+                                        <Link to="/mis-pedidos">Mis pedidos</Link>
+
+                                        {currentUser.rol === "admin" && (
+                                            <>
+                                                <div className="separador-cuenta" />
+                                                <Link to="/admin/crear-producto">Crear producto</Link>
+                                                <Link to="/admin/mensajes">Consultas recibidas</Link>
+                                            </>
+                                        )}
+
+                                        <div className="separador-cuenta" />
+                                        <Link to="/" onClick={handleLogout}>
+                                            Cerrar sesión
+                                        </Link>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Link to="/login">Iniciar sesión</Link>
+                                        <Link to="/registro">Registrarse</Link>
+                                    </>
+                                )}
+                            </div>
+                        )}
+                    </div>
+
+                    <button id="header-carrito" onClick={abrirPanel}>
+                        <img src="/icons/carrito.svg" alt="Ver Carrito" />
+                        {cantidad > 0 && (
+                            <span id="contador-carrito">{cantidad}</span>
                         )}
                     </button>
 
-                    {menuCuentaAbierto && (
-                        <div className="menu-cuenta-lista" onClick={cerrarMenus}>
-                            {currentUser ? (
-                                <>
-                                    <Link to="/perfil">
-                                        Mi perfil
-                                    </Link>
-                                    <Link to="/mis-pedidos">
-                                        Mis pedidos
-                                    </Link>
-
-                                    {currentUser.rol === "admin" && (
-                                        <>
-                                            <div className="separador-cuenta" />
-                                            <Link to="/admin/crear-producto">
-                                                Crear producto
-                                            </Link>
-                                            <Link to="/admin/mensajes">
-                                                Consultas recibidas
-                                            </Link>
-                                        </>
-                                    )}
-
-                                    <div className="separador-cuenta" />
-                                    <Link to="/" onClick={handleLogout}>
-                                        Cerrar sesión
-                                    </Link>
-                                </>
-                            ) : (
-                                <>
-                                    <Link to="/login">
-                                        Iniciar sesión
-                                    </Link>
-                                    <Link to="/registro">
-                                        Registrarse
-                                    </Link>
-                                </>
-                            )}
-                        </div>
-                    )}
+                    <button id="boton-menu" onClick={toggleMenu}>
+                        ☰
+                    </button>
                 </div>
-
-                <button id="header-carrito" onClick={abrirPanel}>
-                    <img src="/icons/carrito.svg" alt="Ver Carrito" />
-                    <span id="contador-carrito">{cantidad}</span>
-                </button>
-                <button id="boton-menu" onClick={() => setMenuAbierto(!menuAbierto)}>
-                    ☰
-                </button>
             </div>
         </header>
     );

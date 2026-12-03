@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback  } from "react";
 import { CartContext } from "./CartContext";
 
 export const CartProvider = ({ children }) => {
@@ -63,9 +63,10 @@ export const CartProvider = ({ children }) => {
         setCarrito(carrito.filter((item) => item._id !== _id));
     }
 
-    function vaciarCarrito() {
+    const vaciarCarrito = useCallback(() => {
+        localStorage.removeItem("carrito");
         setCarrito([]);
-    }
+    }, []);
 
     const cantidad = carrito.reduce((suma, item) => suma + item.cantidad, 0);
     const totalPrecio = carrito.reduce((suma, item) => suma + item.precio * item.cantidad, 0);

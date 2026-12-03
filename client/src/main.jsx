@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter } from "react-router-dom"
+import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./contexts/AuthProvider.jsx";
 import { CartProvider } from "./contexts/CartProvider.jsx";
 import App from "./App.jsx";
@@ -9,11 +9,11 @@ import "./styles/styles.css";
 createRoot(document.getElementById("root")).render(
     <StrictMode>
         <BrowserRouter>
-            <AuthProvider>
-                <CartProvider>
+            <CartProvider>
+                <AuthProvider>
                     <App />
-                </CartProvider>
-            </AuthProvider>
+                </AuthProvider>
+            </CartProvider>
         </BrowserRouter>
     </StrictMode>,
 );

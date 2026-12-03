@@ -1,12 +1,14 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useContext  } from "react";
 import { jwtDecode } from "jwt-decode";
 import { AuthContext } from "./AuthContext";
+import { CartContext } from "./CartContext";
 import { API_URL } from "../api.js";
 
 export const AuthProvider = ({ children }) => {
     const [currentUser, setCurrentUser] = useState(null);
     const [token, setToken] = useState(null);
     const [cargando, setCargando] = useState(true);
+    const { vaciarCarrito } = useContext(CartContext);
 
     // Este efecto se ejecuta solo una vez, cuando la app carga.
     useEffect(() => {
@@ -62,7 +64,8 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem("authToken");
         setToken(null);
         setCurrentUser(null);
-    }, []);
+        vaciarCarrito();
+    }, [vaciarCarrito]);
 
     async function registrar({ username, email, password }) {
         const res = await fetch(`${API_URL}/api/users/register`, {
