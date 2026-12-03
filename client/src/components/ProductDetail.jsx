@@ -8,6 +8,7 @@ function ProductDetail({ producto, handleDelete, eliminando, error }) {
     const { carrito, agregarAlCarrito } = useContext(CartContext);
     const cantidadEnCarrito = carrito.find((item) => item._id === producto._id)?.cantidad ?? 0;
     const stock = Number(producto.stock ?? 0);
+    const stockDisponible = Math.max(0, stock - cantidadEnCarrito);
     const limiteAlcanzado = cantidadEnCarrito >= stock;
     const { currentUser } = useContext(AuthContext);
     const esAdmin = currentUser?.rol === "admin";
@@ -56,7 +57,8 @@ function ProductDetail({ producto, handleDelete, eliminando, error }) {
                             {stock <= 0 ? "Sin stock" : limiteAlcanzado ? "Máximo alcanzado" : "Añadir al carrito"}
                         </button>
                     </div>
-                    <p className="descripcion">{producto.descripcion}</p>
+                    <p>Stock disponible: {stockDisponible}</p>
+                    <p>{producto.descripcion}</p>
                     <dl id="detalle-especificaciones">
                         <h3>DETALLES DE FABRICACIÓN</h3>
                         {Object.entries(producto.detalles || {}).map(([clave, valor]) => {

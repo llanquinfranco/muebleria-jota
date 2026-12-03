@@ -46,23 +46,39 @@ function MyOrdersPage() {
     }
 
     return (
-        <section>
+        <section id="contenedor-pedidos">
             <h2>Mis pedidos</h2>
             {pedidos.length === 0 ? (
                 <h2 className="mensaje-estado">Todavía no tenés pedidos realizados</h2>
             ) : (
-                pedidos.map((pedido) => (
-                    <article key={pedido._id}>
-                        <h3>Pedido {pedido._id}</h3>
-                        <p>Estado: {pedido.estado}</p>
-                        {pedido.items.map((item, index) => (
-                            <p key={`${pedido._id}-${index}`}>
-                                {item.nombre} — {item.cantidad} x ${item.precio.toLocaleString("es-AR")}
-                            </p>
-                        ))}
-                        <p>Total: ${pedido.total.toLocaleString("es-AR")}</p>
-                    </article>
-                ))
+                <div className="lista-pedidos">
+                    {pedidos.map((pedido) => (
+                        <article key={pedido._id} className="tarjeta-pedido">
+                            <div className="cabecera-pedido">
+                                <h3>Pedido #{pedido._id.slice(-10).toUpperCase()}</h3>
+                                <span className="estado-pedido">{pedido.estado}</span>
+                            </div>
+                            
+                            <div className="separador" />
+                            
+                            <ul className="items-pedido">
+                                {pedido.items.map((item, index) => (
+                                    <li key={`${pedido._id}-${index}`} className="item-pedido">
+                                        <p>{item.nombre}</p>
+                                        <p>{item.cantidad} x ${Number(item.precio).toLocaleString("es-AR")}</p>
+                                    </li>
+                                    
+                                ))}
+                            </ul>
+
+                            <div className="separador" />
+                            
+                            <div className="pie-pedido">
+                                <p>Total: ${Number(pedido.total).toLocaleString("es-AR")}</p>
+                            </div>
+                        </article>
+                    ))}
+                </div>
             )}
         </section>
     );

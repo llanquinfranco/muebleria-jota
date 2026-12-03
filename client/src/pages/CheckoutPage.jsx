@@ -43,31 +43,35 @@ function CheckoutPage() {
     }
 
     return (
-        <section>
+        <section id="contenedor-checkout">
             <h2>Confirmar pedido</h2>
             {cantidad === 0 ? (
                 <h2 className="mensaje-estado">El carrito está vacío.</h2>
             ) : (
                 <>
-                    <ul>
+                    <ul className="lista-checkout">
                         {carrito.map((item) => (
-                            <li key={item._id}>
-                                <img src={item.imagenUrl} alt={item.nombre} />
-                                <span>{item.nombre}</span>
-                                <span>
-                                    {item.cantidad} x ${Number(item.precio).toLocaleString("es-AR")}
-                                </span>
-                                <span>Subtotal: ${(item.cantidad * item.precio).toLocaleString("es-AR")}</span>
+                            <li key={item._id} className="item-checkout">
+                                <img src={item.imagenUrl} alt={item.nombre} className="imagen-checkout" />
+                                <div className="info-checkout">
+                                    <p>{item.nombre}</p>
+                                    <p>
+                                        {item.cantidad} x ${Number(item.precio).toLocaleString("es-AR")}
+                                    </p>
+                                </div>
+                                <span className="subtotal-checkout">Subtotal: ${(item.cantidad * item.precio).toLocaleString("es-AR")}</span>
                             </li>
                         ))}
                     </ul>
 
-                    <p>Total estimado: ${totalPrecio.toLocaleString("es-AR")}</p>
-                    <p>El stock y el total final se validan al confirmar el pedido.</p>
+                    <div className="resumen-checkout">
+                        <p className="total-checkout">Total estimado: ${totalPrecio.toLocaleString("es-AR")}</p>
+                        <p>El stock y el total final se validan al confirmar el pedido.</p>
 
-                    <button className="boton-primario" type="button" onClick={finalizarCompra} disabled={enviando}>
-                        {enviando ? "Procesando pedido..." : "Confirmar pedido"}
-                    </button>
+                        <button className="boton-primario" type="button" onClick={finalizarCompra} disabled={enviando}>
+                            {enviando ? "Procesando pedido..." : "Confirmar pedido"}
+                        </button>
+                    </div>
                 </>
             )}
 

@@ -195,6 +195,25 @@ button.boton-secundario:hover {
     color: var(--color-header) !important;
 }
 
+button.boton-primario:disabled,
+button.boton-primario:disabled:hover,
+button.boton-secundario:disabled,
+button.boton-secundario:disabled:hover {
+    background-color: #cccccc !important;
+    border-color: #cccccc !important;
+    color: #ffffff !important;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.separador {
+    height: 1.2px;
+    flex-shrink: 0;
+    margin: 4px 0;
+    background-color: var(--color-button);
+}
+
 @media (min-width: 768px) {
     .mensaje-estado {
         padding: 50px 20px;
@@ -345,14 +364,9 @@ header {
     width: 100%;
     box-sizing: border-box;
     text-align: left;
-    padding: 10px 14px;
+    padding: 6px 14px;
     border-radius: 12px;
-    border: none;
-    background: transparent;
-    color: black;
-    text-decoration: none;
-    font-family: var(--font-body);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -364,11 +378,7 @@ header {
     color: var(--color-primary);
 }
 
-.separador-cuenta {
-    height: 1px;
-    margin: 4px 0;
-    background-color: var(--color-primary);
-}
+
 
 
 
@@ -650,13 +660,15 @@ footer {
     background-color: var(--color-header);
 }
 
+#panel-contenido .separador {
+    flex-shrink: 0;
+    margin: 16px auto;
+}
+
 .fila-panel {
     display: flex;
     align-items: center;
     gap: 15px;
-    margin-bottom: 20px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--color-primary);
 }
 
 .fila-panel img {
@@ -865,6 +877,10 @@ footer {
         justify-content: center;
         align-items: stretch;
     }
+    
+    #contenedor-destacados .tarjeta-producto {
+        flex: 0 0 calc(20%);
+    }
 
 }
 
@@ -986,10 +1002,6 @@ footer {
         overflow: hidden;
     }
     
-    #contenedor-destacados .tarjeta-producto {
-        width: calc(25% - 20px);
-        flex: 0 0 calc(25% - 20px);
-    }
 }
 
 /* --- Detalle del producto (ProductDetailPage.jsx) --- */
@@ -1286,5 +1298,174 @@ footer {
 }
 
 .tarjeta-perfil strong {
+    color: var(--color-primary);
+}
+
+/* --- Checkout (CheckoutPage.jsx) --- */
+#contenedor-checkout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    margin: 20px auto 40px;
+    text-align: center;
+}
+
+.lista-checkout {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.item-checkout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.imagen-checkout {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    background-color: var(--color-img-background);
+    border-radius: 10px;
+    padding: 2px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+.info-checkout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+    flex: 1;
+    min-width: 160px;
+}
+
+.info-checkout p {
+    font-weight: 500;
+}
+
+.subtotal-checkout {
+    font-weight: 700;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+.resumen-checkout {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 10px;
+    width: 45%;
+    padding: 30px;
+    background-color: var(--color-img-background);
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.total-checkout {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.resumen-checkout .boton-primario {
+    align-self: center;
+    margin-top: 8px;
+}
+
+
+/* --- Mis Pedidos (MyOrdersPage.jsx) --- */
+#contenedor-pedidos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    margin: 20px auto 40px;
+    text-align: center;
+}
+
+.lista-pedidos {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 50%;
+    gap: 18px;
+}
+
+.tarjeta-pedido {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-sizing: border-box;
+}
+
+.cabecera-pedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 6px;
+}
+
+.cabecera-pedido h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+/* reutilizables esto capaz?? */
+.estado-pedido {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    background-color: var(--color-header);
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.items-pedido {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 6px 0;
+}
+
+.item-pedido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.pie-pedido {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 6px;
+}
+
+.pie-pedido p {
+    font-size: 1.2rem;
+    font-weight: 700;
     color: var(--color-primary);
 }

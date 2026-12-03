@@ -74,16 +74,19 @@ function Navbar() {
                                     <>
                                         <Link to="/perfil">Mi perfil</Link>
                                         <Link to="/mis-pedidos">Mis pedidos</Link>
-
+                                        
+                                        <div className="separador" />
+                                        
                                         {currentUser.rol === "admin" && (
                                             <>
-                                                <div className="separador-cuenta" />
+                                                
                                                 <Link to="/admin/crear-producto">Crear producto</Link>
                                                 <Link to="/admin/mensajes">Consultas recibidas</Link>
                                             </>
                                         )}
 
-                                        <div className="separador-cuenta" />
+                                        <div className="separador" />
+                                        
                                         <Link to="/" onClick={handleLogout}>
                                             Cerrar sesión
                                         </Link>
